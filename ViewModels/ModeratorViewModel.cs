@@ -47,6 +47,7 @@ namespace ProjectManagementSystem.ViewModels
         public ICommand AddCommand { get; }
         public ICommand EditCommand { get; }
         public ICommand DeleteCommand { get; }
+        public ICommand LogoutCommand { get; }
 
         public ModeratorViewModel(User currentUser)
         {
@@ -57,6 +58,7 @@ namespace ProjectManagementSystem.ViewModels
             AddCommand = new RelayCommand(_ => Add());
             EditCommand = new RelayCommand(_ => Edit());
             DeleteCommand = new RelayCommand(_ => Delete());
+            LogoutCommand = new RelayCommand(_ => Logout());
 
             LoadData();
         }
@@ -141,6 +143,14 @@ namespace ProjectManagementSystem.ViewModels
                 LoadData();
                 MessageBox.Show("Элемент удален", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
             }
+        }
+
+        private void Logout()
+        {
+            var loginWindow = new Views.LoginView();
+            loginWindow.Show();
+            Application.Current.MainWindow?.Close();
+            Application.Current.MainWindow = loginWindow;
         }
     }
 }

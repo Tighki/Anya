@@ -40,6 +40,7 @@ namespace ProjectManagementSystem.ViewModels
         public ICommand DeleteUserCommand { get; }
         public ICommand AddUserCommand { get; }
         public ICommand EditUserCommand { get; }
+        public ICommand LogoutCommand { get; }
 
         public AdminViewModel(User currentUser)
         {
@@ -51,6 +52,7 @@ namespace ProjectManagementSystem.ViewModels
             DeleteUserCommand = new RelayCommand(_ => DeleteUser());
             AddUserCommand = new RelayCommand(_ => AddUser());
             EditUserCommand = new RelayCommand(_ => EditUser());
+            LogoutCommand = new RelayCommand(_ => Logout());
 
             LoadRoles();
             LoadUsers();
@@ -118,6 +120,14 @@ namespace ProjectManagementSystem.ViewModels
             {
                 LoadUsers();
             }
+        }
+
+        private void Logout()
+        {
+            var loginWindow = new Views.LoginView();
+            loginWindow.Show();
+            Application.Current.MainWindow?.Close();
+            Application.Current.MainWindow = loginWindow;
         }
     }
 }

@@ -44,12 +44,14 @@ namespace ProjectManagementSystem.ViewModels
         };
 
         public ICommand ExecuteQueryCommand { get; }
+        public ICommand LogoutCommand { get; }
 
         public UserViewModel(User currentUser)
         {
             _projectService = new ProjectService();
             _taskService = new TaskService();
             ExecuteQueryCommand = new RelayCommand(_ => ExecuteQuery());
+            LogoutCommand = new RelayCommand(_ => Logout());
         }
 
         private void ExecuteQuery()
@@ -76,6 +78,14 @@ namespace ProjectManagementSystem.ViewModels
                 "Средний приоритет задач по проектам" => new ObservableCollection<object>(context.Projects.Select(p => new { p.Name, AvgPriority = p.Tasks.Any() ? p.Tasks.Average(t => t.Priority) : 0 }).ToList()),
                 _ => new ObservableCollection<object>()
             };
+        }
+
+        private void Logout()
+        {
+            var loginWindow = new Views.LoginView();
+            loginWindow.Show();
+            Application.Current.MainWindow?.Close();
+            Application.Current.MainWindow = loginWindow;
         }
     }
 }

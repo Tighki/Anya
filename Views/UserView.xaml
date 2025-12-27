@@ -13,9 +13,17 @@
 
         <Border Grid.Row="0" Style="{StaticResource CardStyle}" 
                 HorizontalAlignment="Stretch" Margin="0,0,0,15">
-            <TextBlock Text="Запросы к базе данных" 
-                       Style="{StaticResource HeaderTextStyle}" 
-                       Margin="0" FontSize="22"/>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Запросы к базе данных" 
+                           Style="{StaticResource HeaderTextStyle}" 
+                           Margin="0" FontSize="22"/>
+                <Button Grid.Column="1" Content="Выход" Command="{Binding LogoutCommand}" 
+                        MinWidth="100" Height="36" Style="{StaticResource DeleteButtonStyle}"/>
+            </Grid>
         </Border>
 
         <Border Grid.Row="1" Style="{StaticResource CardStyle}" 
