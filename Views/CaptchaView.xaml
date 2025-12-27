@@ -1,0 +1,57 @@
+<Window x:Class="ProjectManagementSystem.Views.CaptchaView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Проверка капчи" Height="720" Width="750" MinHeight="700" MinWidth="700"
+        WindowStartupLocation="CenterScreen" ResizeMode="CanResize" SizeToContent="Manual"
+        Background="{StaticResource BackgroundBrush}">
+    <Grid Margin="25">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Соберите пазл" 
+                   FontSize="20" FontWeight="SemiBold"
+                   Foreground="{StaticResource TextBrush}"
+                   HorizontalAlignment="Center" Margin="0,0,0,15"/>
+
+        <TextBlock Grid.Row="1" Text="Перетащите фрагменты в правильном порядке. Кликните на фрагмент и перетащите его на нужное место." 
+                   HorizontalAlignment="Center" TextWrapping="Wrap" 
+                   TextAlignment="Center" FontSize="13"
+                   Foreground="{StaticResource TextSecondaryBrush}"
+                   Margin="0,0,0,15"/>
+
+        <Border Grid.Row="2" BorderBrush="{StaticResource BorderBrush}" 
+                BorderThickness="1" Background="White"
+                HorizontalAlignment="Center" Margin="0,0,0,20" Padding="8">
+            <UniformGrid x:Name="PuzzleGrid" Rows="2" Columns="2" 
+                         Width="420" Height="420">
+                <UniformGrid.Resources>
+                    <Style TargetType="Image">
+                        <Setter Property="Stretch" Value="UniformToFill"/>
+                        <Setter Property="Margin" Value="4"/>
+                        <Setter Property="Cursor" Value="Hand"/>
+                        <Style.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Opacity" Value="0.8"/>
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </UniformGrid.Resources>
+            </UniformGrid>
+        </Border>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" 
+                    HorizontalAlignment="Center" Margin="0,10,0,0">
+            <Button Content="Проверить" x:Name="CheckButton" 
+                    Click="CheckButton_Click" MinWidth="140" Height="36" 
+                    Margin="5" Style="{StaticResource ActionButtonStyle}"/>
+            <Button Content="Далее" x:Name="NextButton" 
+                    Click="NextButton_Click" MinWidth="140" Height="36" 
+                    Margin="5"/>
+        </StackPanel>
+    </Grid>
+</Window>
+
